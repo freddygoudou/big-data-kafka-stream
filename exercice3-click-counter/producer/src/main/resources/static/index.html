@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compteur de clics</title>
+    <style>
+        body {
+            font-family: system-ui, sans-serif;
+            max-width: 480px;
+            margin: 3rem auto;
+            text-align: center;
+        }
+        button {
+            font-size: 1.1rem;
+            padding: 0.75rem 1.5rem;
+            cursor: pointer;
+        }
+        #status {
+            margin-top: 1rem;
+            color: #2563eb;
+        }
+    </style>
+</head>
+<body>
+    <h1>Compteur de clics</h1>
+    <p>Chaque clic envoie un événement Kafka pour l'utilisateur <strong>user1</strong>.</p>
+    <button id="clickBtn" type="button">Cliquez ici</button>
+    <p id="status"></p>
+
+    <script>
+        document.getElementById('clickBtn').addEventListener('click', async () => {
+            const status = document.getElementById('status');
+            try {
+                const response = await fetch('/click?userId=user1', { method: 'POST' });
+                if (!response.ok) throw new Error('Erreur HTTP');
+                status.textContent = 'Clic enregistré.';
+            } catch (error) {
+                status.textContent = 'Erreur lors de l\'envoi du clic.';
+            }
+        });
+    </script>
+</body>
+</html>
